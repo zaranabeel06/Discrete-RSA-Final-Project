@@ -59,9 +59,24 @@ bool is_prime(uint64 n)
     return true;
 }
 
-// B6 (7 pts) -- validate p, q, e then n = p*q, d = mod_inverse(e, phi)
+// B6 validates p, q, e then n = p*q, d = mod_inverse(e, phi)
 void generate_keys(uint64 p, uint64 q, uint64 e, uint64 &n, uint64 &d)
 {
+    if (!is_prime(p) || !is_prime(q))
+    {
+         throw std::invalid_argument("p and q must be prime");
+    }
+    if (p == q)
+    {
+         throw std::invalid_argument("p and q must be different");
+    }
+    uint64 phi = (p - 1) * (q - 1);
+    if (e <= 1 || e >= phi || gcd(e, phi) != 1)
+    {
+            throw std::invalid_argument("e must satisfy 1 < e < phi and gcd(e, phi) = 1");
+    }
+    n = p * q;
+    d = mod_inverse(e, phi);
 }
 
 // B7 (4 pts total for encrypt + decrypt) -- M^e mod n ; throw if M >= n
