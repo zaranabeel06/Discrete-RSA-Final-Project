@@ -82,15 +82,21 @@ void generate_keys(uint64 p, uint64 q, uint64 e, uint64 &n, uint64 &d)
 // B7 (4 pts total for encrypt + decrypt) -- M^e mod n ; throw if M >= n
 uint64 encrypt(uint64 M, uint64 n, uint64 e)
 {
-
-    return 0;
+    if( M >= n )
+    {
+        throw std::invalid_argument("M must be less than n");
+    }
+    return mod_exp(M,e,n);
 }
 
 // B7 -- C^d mod n ; throw if C >= n
 uint64 decrypt(uint64 C, uint64 n, uint64 d)
 {
-
-    return 0;
+    if( C >= n )
+    {
+        throw std::invalid_argument("C must be less than n");
+    }
+    return mod_exp(C,d,n);
 }
 
 // B8 (8 pts total for the three below) -- largest k with ZZ..Z (k letters) < n, k <= 9
