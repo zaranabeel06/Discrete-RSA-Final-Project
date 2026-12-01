@@ -1,6 +1,9 @@
 #pragma once
+#include <iostream>
 #include <string>
 #include <stdexcept>
+using namespace std;
+
 typedef unsigned long long uint64; // 64 bits: 0 to about 1.8 x 10^19
 uint64 mul_mod(uint64 a, uint64 b, uint64 m); // B0
 uint64 mod_exp(uint64 b, uint64 n, uint64 m); // B1
@@ -16,5 +19,5 @@ uint64 decrypt(uint64 C, uint64 n, uint64 d); // B7
 int block_size(uint64 n); // B8
 
 
-std::string encrypt_text(const std::string & text, uint64 n, uint64 e); // B8
-std::string decrypt_text(const std::string& blocks, uint64 n, uint64 d); // B8
+string encrypt_text(const string & text, uint64 n, uint64 e); // B8
+string decrypt_text(const string& blocks, uint64 n, uint64 d); // B8
