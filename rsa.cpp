@@ -107,14 +107,14 @@ int block_size(uint64 n)
 }
 
 // B8 -- clean letters, pad with 'X', group into blocks, encrypt, zero-pad digits, join by spaces
-string encrypt_text(const string &text, uint64 n, uint64 e)
+std::string encrypt_text(const std::string &text, uint64 n, uint64 e)
 {
     // TODO (Partner B)
     return "";
 }
 
 // B8 -- parse numbers, decrypt, split back into k letters (right to left), join
-string decrypt_text(const string &blocks, uint64 n, uint64 d)
+std::string decrypt_text(const std::string &blocks, uint64 n, uint64 d)
 {
 
     return "";
