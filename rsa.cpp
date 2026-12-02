@@ -70,17 +70,76 @@ uint64 gcd(uint64 a, uint64 b) //Euclidean algorithm
 }
 
 // B3 
-long long extended_gcd(long long a, long long b, long long &s, long long &t) // extended_gcd
+long long extended_gcd(long long a, long long b, long long& s, long long& t) //extended_gcd
 {
+    std::vector<long long> quotients;
 
-    return 0;
+    long long r0 = a;
+    long long r1 = b;
+
+    while (r1 != 0)
+    {
+        long long q = r0 / r1;
+
+        quotients.push_back(q);
+
+        long long remainder = r0 % r1;
+
+        r0 = r1;
+        r1 = remainder;
+    }
+
+    long long g = r0;
+
+    long long x = 1;
+    long long y = 0;
+
+    for (int i = static_cast<int>(quotients.size()) - 1;
+        i >= 0; i--)
+    {
+        long long q = quotients[i];
+
+        long long temp = x;
+
+        x = y;
+        y = temp - q * y;
+    }
+
+    s = x;
+    t = y;
+
+    return g;
 }
 
-// B4 (5 pts) -- inverse of a mod m in [0, m-1]; throw invalid_argument("no inverse")
-uint64 mod_inverse(uint64 a, uint64 m)
+// B4
+uint64 mod_inverse(uint64 a, uint64 m) //inverse
 {
+    if (m == 0)
+    {
+        throw std::invalid_argument("no inverse");
+    }
 
-    return 0;
+    long long s, t;
+
+    long long g = extended_gcd(
+        static_cast<long long>(a % m),
+        static_cast<long long>(m),
+        s, t
+    );
+
+    if (g != 1)
+    {
+        throw std::invalid_argument("no inverse");
+    }
+
+    long long r = s % static_cast<long long>(m);
+
+    if (r < 0)
+    {
+        r = r + static_cast<long long>(m);
+    }
+
+    return static_cast<uint64>(r);
 }
 
 // PARTNER B
