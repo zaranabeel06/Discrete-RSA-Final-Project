@@ -99,23 +99,106 @@ uint64 decrypt(uint64 C, uint64 n, uint64 d)
     return mod_exp(C,d,n);
 }
 
-// B8 (8 pts total for the three below) -- largest k with ZZ..Z (k letters) < n, k <= 9
+// B8 largest k with ZZ..Z (k letters) < n, k <= 9
 int block_size(uint64 n)
 {
-
-    return 0;
+    if (25 >= n)
+    {
+         throw std::invalid_argument("n is too small to hold even one letter");
+    }
+    int k = 1;
+    uint64 z = 25;// "Z" = 25
+    while (k < 9 && z * 100 + 25 < n) 
+    { 
+        z = z * 100 + 25;
+        k++;
+    }
+    return k;
 }
 
-// B8 -- clean letters, pad with 'X', group into blocks, encrypt, zero-pad digits, join by spaces
+// B8 clean letters, pad with 'X', group into blocks, encrypt, zero-pad digits, join by spaces
 std::string encrypt_text(const std::string &text, uint64 n, uint64 e)
 {
-    // TODO (Partner B)
-    return "";
+    int k = block_size(n);
+
+    //keep only letters and make them upper case
+    std::string clean = "";
+    for (char c : text)
+    {    
+        if (std::isalpha((unsigned char)c))
+        {
+            clean += (char)std::toupper((unsigned char)c);
+        }
+    }
+
+    //pad with 'X' until length is a multiple of k
+    while (clean.length() % k != 0)
+    {
+        clean += 'X';
+    }
+    int width = std::to_string(n).length();//digits per cipher text block
+    std::string result = "";
+
+    //one block of k letters at a time
+    for (int i = 0; i < clean.length(); i += k) 
+    {
+        uint64 M = 0;
+        for (int j = 0; j < k; j++)
+        {
+            M = M * 100 + (clean[i + j] - 'A'); 
+        }
+        long long C = encrypt(M, n, e);
+
+        std::string s = std::to_string(C);
+        while ((int)s.length() < width)
+        {
+            s = "0" + s;   // leading zeros
+        }
+        if (i > 0)
+        { 
+            result += ' ';
+        }// single spaces between blocks
+        result += s;
+    }
+    return result;
 }
 
 // B8 -- parse numbers, decrypt, split back into k letters (right to left), join
 std::string decrypt_text(const std::string &blocks, uint64 n, uint64 d)
 {
+    int k = block_size(n);
+    std::string result = "";
+    uint64 num = 0;
+    bool inNumber = false;
 
-    return "";
+    // go one past the end so the last number gets processed too
+    for (int i = 0; i <= blocks.length(); i++) 
+    {
+        bool atEnd = (i == blocks.length());
+        if (!atEnd && blocks[i] != ' ') 
+        {
+            num = num * 10 + (blocks[i] - '0');
+            inNumber = true;
+        }
+        else if (inNumber) 
+        {// space or end so number is complete
+            uint64 M = decrypt(num, n, d);
+
+            std::string letters(k, 'A');// fill from right to left
+            for (int j = k - 1; j >= 0; j--) 
+            {
+                uint64 v = M % 100;
+                if (v > 25)
+                {
+                     throw std::invalid_argument("wrong key: value above 25");
+                }
+                letters[j] = (char)('A' + v);
+                M = M / 100;
+            }
+            result += letters;
+            num = 0;
+            inNumber = false;
+        }
+    }
+    return result;
 }
