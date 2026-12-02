@@ -147,7 +147,7 @@ std::string encrypt_text(const std::string &text, uint64 n, uint64 e)
         {
             M = M * 100 + (clean[i + j] - 'A'); 
         }
-        long long C = encrypt(M, n, e);
+        uint64 C = encrypt(M, n, e);
 
         std::string s = std::to_string(C);
         while ((int)s.length() < width)
