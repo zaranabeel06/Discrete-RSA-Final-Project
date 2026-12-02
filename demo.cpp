@@ -7,14 +7,28 @@
 
 int main() {
     uint64 p, q, e, n, d;
+    int k;
 
     //Ask for p q e until generate_keys accepts them
     while (true)
     {
         std::cout << "Enter p q e: ";
         std::cin >> p >> q >> e;
+        if (!std::cin)
+        {
+            if (std::cin.eof())
+            {
+                return 1;
+            }
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Error: please enter three numbers" << std::endl;
+            continue;
+        }
+
         try {
             generate_keys(p, q, e, n, d);
+            k = block_size(n);
             break;// success
         } catch (const std::invalid_argument &ex) {
             std::cout << "Error: " << ex.what() << std::endl;
@@ -22,7 +36,6 @@ int main() {
     }
 
     //Print keys and block size
-    int k = block_size(n);
     std::cout << "Public key: n = " << n << ", e = " << e << std::endl;
     std::cout << "Private key: d = " << d << std::endl;
     std::cout << "Block size: " << k << " letters" << std::endl;
