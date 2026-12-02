@@ -4,29 +4,73 @@
 
 // PARTNER A
 
-// B0 (5 pts) -- (a*b) mod m by repeated doubling
-uint64 mul_mod(uint64 a, uint64 b, uint64 m)
-{
+//B0
+uint64 mul_mod(uint64 a, uint64 b, uint64 m) //Calculates (a times b) mod m without directly multiplying two very large numbers
+{                                            // product of 2 large numbers cannot fit in 64 bits
+    if (m == 0)                               
+    {
+        throw std::invalid_argument("invalid modulus");
+    }
 
-    return 0;
+
+    a = a % m; //We reduce both numbers because of the modular arithmetic property
+    b = b % m;
+    uint64 result = 0; //We start from zero because we are performing repeated addition
+
+    while (b > 0)
+    {
+        if (b % 2 == 1) //Checking b % 2 tells us whether the rightmost binary digit of b is 1 or 0
+        {                //If it is 1, the current value of a contributes to our answer
+            result = (result + a) % m;
+        }
+        a = (a + a) % m; // We double a because each successive binary position represents twice the previous value
+        b = b / 2; // dropping last bit of B 
+    }
+
+    return result;
 }
 
-// B1 (8 pts) -- b^n mod m, Rosen Algorithm 5, uses mul_mod
-uint64 mod_exp(uint64 b, uint64 n, uint64 m)
+// B1 
+uint64 mod_exp(uint64 b, uint64 n, uint64 m) //fast modular exponentiation
 {
+    if (m == 0)
+    {
+        throw std::invalid_argument("invalid modulus");
+    }
 
-    return 0;
+    uint64 x = 1 % m;
+    uint64 power = b % m;
+
+    while (n > 0)
+    {
+        if (n % 2 == 1)
+        {
+            x = mul_mod(x, power, m);
+        }
+
+        power = mul_mod(power, power, m);
+        n = n / 2;
+    }
+
+    return x;
 }
 
-// B2 (3 pts) -- Euclidean algorithm
-uint64 gcd(uint64 a, uint64 b)
+// B2 
+uint64 gcd(uint64 a, uint64 b) //Euclidean algorithm
 {
+    while (b != 0)
+    {
+        uint64 remainder = a % b;
 
-    return 0;
+        a = b;
+        b = remainder;
+    }
+
+    return a;
 }
 
-// B3 (7 pts) -- g = s*a + t*b ; divide forward, substitute backward
-long long extended_gcd(long long a, long long b, long long &s, long long &t)
+// B3 
+long long extended_gcd(long long a, long long b, long long &s, long long &t) // extended_gcd
 {
 
     return 0;
