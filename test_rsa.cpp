@@ -8,7 +8,7 @@ using namespace std;
 
 void test_partner_a()
 {
-    // B0 - Modular Multiplication
+    // B0 Modular Multiplication
 
     assert(mul_mod(7, 8, 5) == 1);
     assert(mul_mod(7, 13, 19) == 15);
@@ -24,12 +24,11 @@ void test_partner_a()
     assert(mul_mod(17, 18, 5) == 1);
 
     uint64 largeM = 9223372036854775783ULL;
-
     assert(mul_mod(largeM - 1, largeM - 1, largeM) == 1);
     assert(mul_mod(largeM - 1, largeM - 2, largeM) == 2);
 
 
-    // B1 - Fast Modular Exponentiation
+    // B1 Fast Modular Exponentiation
 
     assert(mod_exp(3, 13, 7) == 3);
     assert(mod_exp(3, 644, 645) == 36);
@@ -44,12 +43,11 @@ void test_partner_a()
     assert(mod_exp(10, 3, 7) == 6);
 
     assert(mod_exp(2, 1000000000ULL, 1000000007ULL) == 140625001ULL);
-
     assert(mod_exp(largeM - 1, 2, largeM) == 1);
     assert(mod_exp(largeM - 1, 3, largeM) == largeM - 1);
 
 
-    // B2 - Euclidean Algorithm
+    // B2 Euclidean Algorithm
 
     assert(gcd(252, 198) == 18);
     assert(gcd(1769, 551) == 29);
@@ -63,11 +61,10 @@ void test_partner_a()
 
     assert(gcd(7, 13) == 1);
     assert(gcd(13, 2436) == 1);
-
     assert(gcd(1000000000000ULL, 500000000000ULL) == 500000000000ULL);
 
 
-    // B3 - Extended Euclidean Algorithm
+    // B3 Extended Euclidean Algorithm
 
     long long s, t, g;
 
@@ -176,7 +173,7 @@ void test_partner_a()
 
 void test_partner_b()
 {
-    // B5 - Primality Testing
+    // B5 Primality Testing
 
     assert(is_prime(0) == false);
     assert(is_prime(1) == false);
@@ -190,12 +187,11 @@ void test_partner_b()
 
     assert(is_prime(49) == false);
     assert(is_prime(561) == false);
-
     assert(is_prime(999999999989ULL) == true);
     assert(is_prime(1000000000000ULL) == false);
 
 
-    // B6 - RSA Key Generation
+    // B6 RSA Key Generation
 
     uint64 n, d;
 
@@ -205,7 +201,6 @@ void test_partner_b()
     assert(d == 937);
 
     generate_keys(61, 53, 17, n, d);
-
     assert(n == 3233);
     assert(d == 2753);
 
@@ -338,7 +333,7 @@ void test_partner_b()
     assert(threw);
 
 
-    // B7 - Encryption and Decryption
+    // B7 Encryption and Decryption
 
     generate_keys(43, 59, 13, n, d);
 

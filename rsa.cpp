@@ -72,33 +72,29 @@ uint64 gcd(uint64 a, uint64 b) //Euclidean algorithm // e and phi
 // B3 
 long long extended_gcd(long long a, long long b, long long& s, long long& t) //extended_gcd
 {
-    std::vector<long long> quotients;
+    std::vector<long long> quotients; //quotients being obtained using euclidean 
 
     long long r0 = a;
     long long r1 = b;
-
     while (r1 != 0)
     {
         long long q = r0 / r1;
-
         quotients.push_back(q);
+
 
         long long remainder = r0 % r1;
 
-        r0 = r1;
-        r1 = remainder;
+        r0 = r1; //r0 will containt gcd when the loop will end 
+        r1 = remainder; 
     }
 
     long long g = r0;
-
     long long x = 1;
     long long y = 0;
-
-    for (int i = static_cast<int>(quotients.size()) - 1;
-        i >= 0; i--)
+    //static to get signed index n int to deal with empty vector 
+    for (int i = static_cast<int>(quotients.size()) - 1; i >= 0; i--)
     {
         long long q = quotients[i];
-
         long long temp = x;
 
         x = y;
@@ -107,7 +103,6 @@ long long extended_gcd(long long a, long long b, long long& s, long long& t) //e
 
     s = x;
     t = y;
-
     return g;
 }
 
@@ -121,11 +116,7 @@ uint64 mod_inverse(uint64 a, uint64 m) //inverse
 
     long long s, t;
 
-    long long g = extended_gcd(
-        static_cast<long long>(a % m),
-        static_cast<long long>(m),
-        s, t
-    );
+    long long g = extended_gcd(static_cast<long long>(a % m), static_cast<long long>(m), s, t);
 
     if (g != 1)
     {
