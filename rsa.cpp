@@ -11,8 +11,8 @@ uint64 mul_mod(uint64 a, uint64 b, uint64 m) //Calculates (a times b) mod m with
     {
         throw std::invalid_argument("invalid modulus");
     }
-
-
+    //using repeated doubling which replaces large multiplication with smaller additions and modular reductions
+    //modular reductiom
     a = a % m; //We reduce both numbers because of the modular arithmetic property
     b = b % m;
     uint64 result = 0; //We start from zero because we are performing repeated addition
@@ -38,7 +38,7 @@ uint64 mod_exp(uint64 b, uint64 n, uint64 m) //fast modular exponentiation
         throw std::invalid_argument("invalid modulus");
     }
 
-    uint64 x = 1 % m;
+    uint64 x = 1 % m; //to handle mod 1 since it always gives 0 as an answer
     uint64 power = b % m;
 
     while (n > 0)
@@ -56,7 +56,7 @@ uint64 mod_exp(uint64 b, uint64 n, uint64 m) //fast modular exponentiation
 }
 
 // B2 
-uint64 gcd(uint64 a, uint64 b) //Euclidean algorithm
+uint64 gcd(uint64 a, uint64 b) //Euclidean algorithm // e and phi
 {
     while (b != 0)
     {

@@ -43,8 +43,7 @@ void test_partner_a()
     assert(mod_exp(0, 5, 7) == 0);
     assert(mod_exp(10, 3, 7) == 6);
 
-    assert(mod_exp(2, 1000000000ULL, 1000000007ULL)
-        == 140625001ULL);
+    assert(mod_exp(2, 1000000000ULL, 1000000007ULL) == 140625001ULL);
 
     assert(mod_exp(largeM - 1, 2, largeM) == 1);
     assert(mod_exp(largeM - 1, 3, largeM) == largeM - 1);
@@ -65,8 +64,7 @@ void test_partner_a()
     assert(gcd(7, 13) == 1);
     assert(gcd(13, 2436) == 1);
 
-    assert(gcd(1000000000000ULL, 500000000000ULL)
-        == 500000000000ULL);
+    assert(gcd(1000000000000ULL, 500000000000ULL) == 500000000000ULL);
 
 
     // B3 - Extended Euclidean Algorithm
